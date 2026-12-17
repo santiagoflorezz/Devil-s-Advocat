@@ -50,7 +50,7 @@ footer{font-size:13px;opacity:.7;padding:6px 16px 18px}
 <body>
 <header><div class="wrap">
 <h1>Devil's Advocate</h1>
-<p>Tell me a decision you're stuck on. I'll argue for the side you're leaning against and check your reasoning for biases. The final choice stays yours.</p>
+<p>Thinking of buying something? Tell me what and why. I'll make the best case against it and check your reasoning for spending traps. The final choice stays yours.</p>
 <div class="bar">
 <button class="main" id="briefBtn" type="button" disabled>Get my decision brief</button>
 <button id="newBtn" type="button">New decision</button>
@@ -66,11 +66,11 @@ footer{font-size:13px;opacity:.7;padding:6px 16px 18px}
 <div id="log" aria-live="polite"></div>
 <div id="starts"></div>
 <form id="f">
-<textarea id="inp" rows="1" placeholder="Describe your decision…" aria-label="Your message"></textarea>
+<textarea id="inp" rows="1" placeholder="What are you thinking of buying?" aria-label="Your message"></textarea>
 <button id="send" type="submit">Send</button>
 </form>
 </div></main>
-<footer><div class="wrap">Capstone project by Santiago Flores Chávez, Understanding Generative AI. Not a substitute for professional medical, legal or financial advice.</div></footer>
+<footer><div class="wrap">Capstone project by Santiago Flores Chávez, Understanding Generative AI. Not financial advice: for loans, debt or investing, talk to a professional.</div></footer>
 <script>
 {
 const DEFAULT_ABOUT=`What matters most to me right now, in order: 1. Money, 2. Family, 3. Freedom, 4. Learning.
@@ -78,8 +78,8 @@ My main goal for the next 1 to 2 years: get an internship and start creating wea
 How I tend to decide: I overthink and delay.
 Constraints I live with: student budget.`;
 
-const GREETING="Hi, I'm your Devil's Advocate. What decision are you facing right now? Tell me the options and which one you're leaning toward, and I'll make the best case for the other side.";
-const STARTS=["I'm thinking about taking a part-time job next term. I'm leaning towards yes because I need the money.","Should I spend my savings on a new laptop or keep the money?","I've decided to quit the gym, I just want you to agree with me.","I don't know what to do with my life."];
+const GREETING="Hi, I'm your Devil's Advocate for money decisions. What are you thinking of buying or spending money on? Tell me the price and which way you're leaning, and I'll make the best case for the other side.";
+const STARTS=["I want to buy new AirPods for £180. Mine still work but the battery is getting worse.","There's a 40% off sale on trainers I like, ends tonight. I'm leaning yes.","Should I spend £300 of my savings on a weekend trip with friends?","I have 4 streaming subscriptions. Should I keep them all?"];
 
 const $=i=>document.getElementById(i);
 const log=$('log'),inp=$('inp'),send=$('send'),about=$('about'),briefBtn=$('briefBtn'),starts=$('starts');
