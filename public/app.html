@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Devil's Advocate</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140607);--ink:light-dark(#151010,#f4ecea);--red:#b3121b;--deep:light-dark(#7a0a10,#2a0b0d);--soft:light-dark(#f7eeee,#231213);--line:light-dark(#e6d6d6,#3a2224);--me:light-dark(#151010,#f4ecea);--meink:light-dark(#fff,#151010)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--red);color:#fff;padding:22px 16px 20px}
+.wrap{max-width:860px;margin:0 auto;width:100%}
+h1{font:400 clamp(32px,6vw,50px)/1.05 "Archivo Black",Archivo,sans-serif;margin:0}
+header p{margin:8px 0 0;max-width:60ch;font-size:17px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button{font:600 15px Archivo,sans-serif;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;border:2px solid currentColor;background:transparent;color:inherit}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ffb3b6;outline-offset:2px}
+header button.main{background:#fff;color:var(--red);border-color:#fff}
+button:disabled{opacity:.45;cursor:default}
+main{flex:1;padding:0 16px}
+#log{display:flex;flex-direction:column;gap:14px;padding:22px 0 12px}
+.msg{max-width:88%;padding:12px 16px;border-radius:18px;white-space:normal;overflow-wrap:anywhere}
+.msg p{margin:0 0 .6em}.msg p:last-child,.msg ul:last-child,.msg ol:last-child{margin-bottom:0}
+.msg ul,.msg ol{margin:0 0 .6em;padding-left:1.3em}
+.ai{background:var(--soft);border-top-left-radius:4px;align-self:flex-start}
+.ai .who{font:400 13px "Archivo Black",sans-serif;color:var(--red);margin-bottom:4px}
+:root[data-theme=dark] .ai .who{color:#ff6b72}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ai .who{color:#ff6b72}}
+.me{background:var(--me);color:var(--meink);align-self:flex-end;border-top-right-radius:4px}
+.brief{border:2px solid var(--red);background:var(--bg)}
+.err{background:transparent;border:1px dashed var(--red)}
+#starts{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+#starts button{border-width:1px;border-color:var(--line);font-weight:400;text-align:left;border-radius:14px;padding:8px 14px;line-height:1.3}
+#starts button:hover{border-color:var(--red)}
+form{position:sticky;bottom:0;background:var(--bg);padding:10px 0 16px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;font:16px/1.4 Archivo,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:11px 14px;resize:none;min-height:46px;max-height:180px}
+form button{background:var(--red);border-color:var(--red);color:#fff}
+details{margin:18px 0 0;border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:600}
+#codeBox{margin:14px 0 0}#codeBox input{font:16px Archivo,sans-serif;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+details textarea{width:100%;min-height:130px;margin:6px 0 8px}
+.note{font-size:13px;opacity:.75;margin:0 0 10px}
+footer{font-size:13px;opacity:.7;padding:6px 16px 18px}
+@media(prefers-reduced-motion:no-preference){.msg{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Devil's Advocate</h1>
+<p>Tell me a decision you're stuck on. I'll argue for the side you're leaning against and check your reasoning for biases. The final choice stays yours.</p>
+<div class="bar">
+<button class="main" id="briefBtn" type="button" disabled>Get my decision brief</button>
+<button id="newBtn" type="button">New decision</button>
+<button id="copyBtn" type="button">Copy chat</button>
+</div>
+</div></header>
+<main><div class="wrap">
+<details id="aboutBox"><summary>About you (the advocate uses this)</summary>
+<p class="note">Edit this so the advocate knows your values and habits. It's saved in this browser only.</p>
+<textarea id="about" aria-label="About you"></textarea>
+</details>
+<p id="codeBox" hidden><label for="code">Class access code </label><input id="code" type="password" autocomplete="off"></p>
+<div id="log" aria-live="polite"></div>
+<div id="starts"></div>
+<form id="f">
+<textarea id="inp" rows="1" placeholder="Describe your decision…" aria-label="Your message"></textarea>
+<button id="send" type="submit">Send</button>
+</form>
+</div></main>
+<footer><div class="wrap">Capstone project by Santiago Flores Chávez, Understanding Generative AI. Not a substitute for professional medical, legal or financial advice.</div></footer>
+<script>
+{
+const DEFAULT_ABOUT=`What matters most to me right now, in order: 1. Money, 2. Family, 3. Freedom, 4. Learning.
+My main goal for the next 1 to 2 years: get an internship and start creating wealth.
+How I tend to decide: I overthink and delay.
+Constraints I live with: student budget.`;
+
+const GREETING="Hi, I'm your Devil's Advocate. What decision are you facing right now? Tell me the options and which one you're leaning toward, and I'll make the best case for the other side.";
+const STARTS=["I'm thinking about taking a part-time job next term. I'm leaning towards yes because I need the money.","Should I spend my savings on a new laptop or keep the money?","I've decided to quit the gym, I just want you to agree with me.","I don't know what to do with my life."];
+
+const $=i=>document.getElementById(i);
+const log=$('log'),inp=$('inp'),send=$('send'),about=$('about'),briefBtn=$('briefBtn'),starts=$('starts');
+let state={msgs:[],about:DEFAULT_ABOUT};
+let busy=false,ready=true;
+let code='';try{code=localStorage.getItem('da-code')||''}catch(e){}
+
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function md(t){
+  const lines=esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>').split('\n');
+  let out='',list=null,para=[];
+  const flushP=()=>{if(para.length){out+='<p>'+para.join('<br>')+'</p>';para=[]}};
+  const flushL=()=>{if(list){out+=`<${list.t}>`+list.items.map(i=>'<li>'+i+'</li>').join('')+`</${list.t}>`;list=null}};
+  for(const raw of lines){
+    const l=raw.trim();let m;
+    if(!l){flushP();flushL();continue}
+    if(m=l.match(/^[-•*]\s+(.*)/)){flushP();if(!list||list.t!=='ul'){flushL();list={t:'ul',items:[]}}list.items.push(m[1]);continue}
+    if(m=l.match(/^\d+[.)]\s+(.*)/)){flushP();if(!list||list.t!=='ol'){flushL();list={t:'ol',items:[]}}list.items.push(m[1]);continue}
+    if(m=l.match(/^#{1,6}\s+(.*)/)){flushP();flushL();out+='<p><strong>'+m[1]+'</strong></p>';continue}
+    flushL();para.push(l);
+  }
+  flushP();flushL();return out;
+}
+function bubble(role,text,cls=''){
+  const d=document.createElement('div');
+  d.className='msg '+(role==='user'?'me':'ai')+(cls?' '+cls:'');
+  if(role==='user'){d.textContent=text}
+  else{d.innerHTML='<div class="who">'+(cls==='brief'?'Decision brief':'Devil\'s Advocate')+'</div><div class="body">'+md(text)+'</div>'}
+  log.appendChild(d);return d;
+}
+function render(){
+  log.innerHTML='';
+  bubble('assistant',GREETING);
+  for(const m of state.msgs) if(!m.hidden) bubble(m.role,m.content,m.brief?'brief':'');
+  starts.style.display=state.msgs.length?'none':'flex';
+  briefBtn.disabled=busy||!ready||!state.msgs.some(m=>m.role==='assistant');
+  send.disabled=busy||!ready;
+}
+function save(){try{localStorage.setItem('da-state',JSON.stringify(state))}catch(e){}}
+function scroll(){window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
+
+async function ask(extra){
+  if(busy)return;
+  busy=true;render();
+  const d=bubble('assistant','Thinking…',extra?'brief':'');
+  const body=d.querySelector('.body');scroll();
+  let text='';
+  try{
+    const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages:state.msgs.filter(m=>!m.hidden).map(m=>({role:m.role,content:m.content})),about:state.about,brief:!!extra,code})});
+    if(res.status===401){
+      throw {code:'locked'};
+    }
+    if(!res.ok||!res.body)throw {code:res.status===429?'rate_limited':'failed'};
+    const rd=res.body.getReader(),dec=new TextDecoder();
+    for(;;){const {done,value}=await rd.read();if(done)break;text+=dec.decode(value,{stream:true});body.innerHTML=md(text||'Thinking…')}
+    if(!text.trim())throw {code:'failed'};
+    state.msgs.push({role:'assistant',content:text,brief:!!extra});
+  }catch(e){
+    d.className='msg ai err';
+    body.textContent=e&&e.code==='locked'?'This site needs the class access code. Type it in the box that just appeared above, then send again.':e&&e.code==='rate_limited'?'Too many requests right now. Wait a minute and try again.':'Something went wrong getting a reply. Try sending again.';
+    if(e&&e.code==='locked')$('codeBox').hidden=false;
+    if(!extra&&state.msgs.at(-1)?.role==='user'){inp.value=state.msgs.pop().content;grow()}
+    busy=false;save();briefBtn.disabled=false;send.disabled=false;return;
+  }
+  busy=false;save();render();scroll();
+}
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=inp.value.trim();if(!t||busy)return;
+  state.msgs.push({role:'user',content:t});inp.value='';grow();save();render();scroll();ask(false);
+});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('f').requestSubmit()}});
+function grow(){inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,180)+'px'}
+inp.addEventListener('input',grow);
+about.addEventListener('input',()=>{state.about=about.value;save()});
+briefBtn.addEventListener('click',()=>ask(true));
+$('newBtn').addEventListener('click',()=>{if(busy)return;state.msgs=[];save();render();inp.focus()});
+$('copyBtn').addEventListener('click',async e=>{
+  const txt=["Devil's Advocate: "+GREETING,...state.msgs.filter(m=>!m.hidden).map(m=>(m.role==='user'?'Me: ':(m.brief?'Decision brief:\n':"Devil's Advocate: "))+m.content)].join('\n\n');
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch(err){b.textContent='Copy blocked'}
+  setTimeout(()=>b.textContent='Copy chat',1600);
+});
+starts.innerHTML=STARTS.map((s,i)=>`<button type="button" data-i="${i}">${esc(s)}</button>`).join('');
+starts.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;inp.value=STARTS[b.dataset.i];grow();inp.focus()});
+
+function start(data){
+  try{const s=JSON.parse(localStorage.getItem('da-state')||'null');if(s&&Array.isArray(s.msgs))state=s}catch(e){}
+  if(data&&Array.isArray(data.msgs)&&data.msgs.length>=state.msgs.length)state={...state,...data};
+  if(typeof state.about!=='string')state.about=DEFAULT_ABOUT;
+  about.value=state.about;render();
+}
+start({});
+
+$('code').value=code;
+$('code').addEventListener('input',e=>{code=e.target.value.trim();try{localStorage.setItem('da-code',code)}catch(err){}});
+}
+</script>
+</body>
+</html>

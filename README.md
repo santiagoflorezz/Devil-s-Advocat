@@ -4,9 +4,13 @@ Capstone project by Santiago Flores Chávez, Understanding Generative AI.
 
 A website version of the Devil's Advocate decision partner. Anyone with the link can use it, without a Claude account.
 
-## What is in this folder
+## Free version (what runs now)
 
-- public/index.html: the page people see (the chat).
+public/index.html is a free landing page. Its "Start a decision" button opens the chat on claude.ai (https://claude.ai/artifact/7kLM45bZ4bPoKc13VePd7B), where each visitor signs in with a free Claude account. No API key or payment is needed. To deploy it, follow steps 2, 3 and 5 below and skip the key.
+
+## Paid version (optional, for later)
+
+- public/app.html: the chat page that runs directly on this website.
 - api/chat.js: a small server function. It holds the Devil's Advocate instructions and your Anthropic API key, sends the chat to Claude, and streams the answer back. The key never reaches visitors.
 - package.json: tells the host to install Anthropic's official code library.
 
@@ -16,7 +20,7 @@ A website version of the Devil's Advocate decision partner. Anyone with the link
 2. Put the files on GitHub. Make a free account at github.com, click New repository, name it devils-advocate, keep it Private, and create it. Click "uploading an existing file" and drag in everything from this folder (the public and api folders, package.json and this README). Click Commit changes.
 3. Host it on Vercel. Go to vercel.com, sign up with your GitHub account (free Hobby plan), click Add New, then Project, and Import the devils-advocate repository.
 4. Add your key. Before clicking Deploy, open Environment Variables and add: Name ANTHROPIC_API_KEY, Value your key. Optional: add ACCESS_CODE with a word only your class knows, so strangers can't use up your credit.
-5. Click Deploy. After a minute Vercel gives you a link like devils-advocate.vercel.app. That is your website. Share it with anyone.
+5. Click Deploy. After a minute Vercel gives you a link like devils-advocate.vercel.app. That is your website. With a key added, the built-in chat is at /app.html; you can then point the buttons on index.html to app.html.
 
 To change something later, edit the file on GitHub and Vercel updates the site automatically.
 
