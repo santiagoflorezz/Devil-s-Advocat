@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Devil's Advocate</title>
+<meta name="description" content="An AI sparring partner that argues for the option you're leaning against, checks your reasoning for biases, and never makes the decision for you.">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140607);--ink:light-dark(#151010,#f4ecea);--red:#b3121b;--soft:light-dark(#f7eeee,#231213);--line:light-dark(#e6d6d6,#3a2224)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.05;margin:0}
+.hero{background:var(--red);color:#fff;padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+h1{font-size:clamp(40px,7vw,72px)}
+.lead{font-size:20px;max-width:34ch;margin:18px 0 28px}
+.cta{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:#fff;color:var(--red);font-weight:600;font-size:18px;text-decoration:none}
+.cta:hover{background:#ffe3e4}.cta:focus-visible{outline:3px solid #ffb3b6;outline-offset:3px}
+.small{font-size:14px;opacity:.85;margin-top:12px}
+.chat{background:#fff;color:#151010;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.b{padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45;max-width:90%}
+.ai{background:#f7eeee;border-top-left-radius:4px}.ai b{display:block;color:var(--red);font:400 12px "Archivo Black",sans-serif;margin-bottom:2px}
+.me{background:#151010;color:#fff;align-self:flex-end;border-top-right-radius:4px}
+section{padding:64px 0}
+h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.steps div{border-top:4px solid var(--red);padding-top:14px}
+.steps h3{font-size:20px;margin-bottom:6px}
+.steps p,.cols p{margin:0}
+.band{background:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+ul{margin:0;padding-left:1.2em}li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:15px}
+.end{background:var(--red);color:#fff;text-align:center}
+.end h2{margin-bottom:18px}
+footer{font-size:14px;opacity:.75;padding:24px 0 32px}
+@media(max-width:820px){.hero .wrap,.cols{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div>
+<h1>Devil's Advocate</h1>
+<p class="lead">Stuck on a decision? I argue for the option you're leaning against, so you decide with clearer thinking, not just more confidence.</p>
+<a class="cta" href="https://claude.ai/artifact/7kLM45bZ4bPoKc13VePd7B" target="_blank" rel="noopener">Start a decision</a>
+<p class="small">Opens the chat on Claude. Sign in with a free Claude account to use it.</p>
+</div>
+<div class="chat" aria-label="Example conversation">
+<div style="font-size:12px;opacity:.6">Example chat</div>
+<div class="b me">I'm thinking about taking a part-time job next term. I'm leaning towards yes because I need the money.</div>
+<div class="b ai"><b>Devil's Advocate</b>Before I argue the other side: how many hours a week, and what happens to your grades if those hours come out of study time?</div>
+<div class="b me">About 15 hours. My grades are okay right now.</div>
+<div class="b ai"><b>Devil's Advocate</b>Here's the strongest case for saying no: your main goal is an internship, and next term's grades are what recruiters will see...</div>
+</div>
+</div></header>
+
+<section><div class="wrap">
+<h2>How it works</h2>
+<div class="steps">
+<div><h3>Describe it</h3><p>Tell it the decision, the options, and which one you're leaning toward.</p></div>
+<div><h3>Answer questions</h3><p>It asks up to three clarifying questions before arguing anything.</p></div>
+<div><h3>Hear the other side</h3><p>It builds the strongest honest case for the option you don't prefer and points out biases.</p></div>
+<div><h3>Get a brief</h3><p>One click gives a decision brief: options, risks, open questions, next step.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div>
+<h2>What it uses</h2>
+<div class="chips"><span>Steelmanning</span><span>Pre-mortem</span><span>10 / 10 / 10</span><span>One-way and two-way doors</span><span>Regret minimisation</span><span>Weighted pros and cons</span><span>Outside view</span></div>
+<p style="margin-top:18px">It also checks your reasoning for confirmation bias, sunk cost, status quo bias, anchoring, loss aversion, overconfidence, social proof and present bias.</p>
+</div>
+<div>
+<h2>Its rules</h2>
+<ul>
+<li>It never makes the decision for you or tells you which option to pick.</li>
+<li>It only helps with personal decisions, not homework or general questions.</li>
+<li>For serious medical, legal or money decisions, it reminds you it isn't a professional and suggests who to ask.</li>
+<li>It stays direct and challenging, but never rude.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="end"><div class="wrap">
+<h2>Got a decision to make?</h2>
+<a class="cta" href="https://claude.ai/artifact/7kLM45bZ4bPoKc13VePd7B" target="_blank" rel="noopener">Start a decision</a>
+</div></section>
+
+<footer><div class="wrap">Capstone project by Santiago Flores Chávez for Understanding Generative AI. Built with Claude. Not a substitute for professional advice.</div></footer>
+</body>
+</html>
